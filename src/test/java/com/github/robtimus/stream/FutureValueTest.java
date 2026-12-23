@@ -20,6 +20,7 @@ package com.github.robtimus.stream;
 import static java.util.stream.Collectors.reducing;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
+import static org.awaitility.Awaitility.await;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.in;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -1113,12 +1114,7 @@ class FutureValueTest {
     }
 
     private int calculate(int i) {
-        try {
-            Thread.sleep(10 * i);
-            return i * i;
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException(e);
-        }
+        await().pollDelay(10 * i, TimeUnit.MILLISECONDS).until(() -> true);
+        return i * i;
     }
 }

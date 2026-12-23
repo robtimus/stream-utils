@@ -26,6 +26,7 @@ import static com.github.robtimus.stream.AdditionalCollectors.sequentialOnly;
 import static com.github.robtimus.stream.AdditionalCollectors.toMapWithSupplier;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
+import static org.awaitility.Awaitility.await;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.matchesPattern;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -646,13 +647,8 @@ class AdditionalCollectorsTest {
         }
 
         private int calculate(int i) {
-            try {
-                Thread.sleep(10 * i);
-                return i * i;
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new IllegalStateException(e);
-            }
+            await().pollDelay(10 * i, TimeUnit.MILLISECONDS).until(() -> true);
+            return i * i;
         }
 
         @Test
@@ -720,13 +716,8 @@ class AdditionalCollectorsTest {
         }
 
         private int calculate(int i) {
-            try {
-                Thread.sleep(10 * i);
-                return i * i;
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new IllegalStateException(e);
-            }
+            await().pollDelay(10 * i, TimeUnit.MILLISECONDS).until(() -> true);
+            return i * i;
         }
 
         @Test
