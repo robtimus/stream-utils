@@ -29,6 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.io.IOException;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -41,13 +42,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-@SuppressWarnings("nls")
 class FutureValueTest {
 
     private int threadPoolSize = 5;
@@ -865,12 +866,40 @@ class FutureValueTest {
                 int size = 2 * threadPoolSize;
 
                 CompletableFuture<Optional<Integer>> result = IntStream.range(0, size)
-                        .mapToObj(i -> CompletableFuture.supplyAsync(() -> Integer.parseInt("s"), executor))
+                        .mapToObj(i -> FutureValueTest.<Integer>failedFuture(new AssertionError()))
                         .map(FutureValue::wrap)
                         .collect(FutureValue.findAny());
 
                 ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
-                assertInstanceOf(NumberFormatException.class, exception.getCause());
+                assertInstanceOf(AssertionError.class, exception.getCause());
+            }
+
+            @Test
+            @DisplayName("with runtime exceptions")
+            void testWithRuntimeExceptions() {
+                int size = 2 * threadPoolSize;
+
+                CompletableFuture<Optional<Integer>> result = IntStream.range(0, size)
+                        .mapToObj(i -> FutureValueTest.<Integer>failedFuture(new IllegalArgumentException()))
+                        .map(FutureValue::wrap)
+                        .collect(FutureValue.findAny());
+
+                ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+                assertInstanceOf(IllegalArgumentException.class, exception.getCause());
+            }
+
+            @Test
+            @DisplayName("with checked exceptions")
+            void testWithCheckedExceptions() {
+                int size = 2 * threadPoolSize;
+
+                CompletableFuture<Optional<Integer>> result = IntStream.range(0, size)
+                        .mapToObj(i -> FutureValueTest.<Integer>failedFuture(new IOException()))
+                        .map(FutureValue::wrap)
+                        .collect(FutureValue.findAny());
+
+                ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+                assertInstanceOf(IOException.class, exception.getCause());
             }
         }
 
@@ -1103,12 +1132,80 @@ class FutureValueTest {
 
                 CompletableFuture<Optional<Integer>> result = IntStream.range(0, size)
                         .parallel()
-                        .mapToObj(i -> CompletableFuture.supplyAsync(() -> Integer.parseInt("s"), executor))
+                        .mapToObj(i -> FutureValueTest.<Integer>failedFuture(new AssertionError()))
                         .map(FutureValue::wrap)
                         .collect(FutureValue.findAny());
 
                 ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
-                assertInstanceOf(NumberFormatException.class, exception.getCause());
+                assertInstanceOf(AssertionError.class, exception.getCause());
+            }
+
+            @Test
+            @DisplayName("with runtime exceptions")
+            void testWithRuntimeExceptions() {
+                int size = 2 * threadPoolSize;
+
+                CompletableFuture<Optional<Integer>> result = IntStream.range(0, size)
+                        .parallel()
+                        .mapToObj(i -> FutureValueTest.<Integer>failedFuture(new IllegalArgumentException()))
+                        .map(FutureValue::wrap)
+                        .collect(FutureValue.findAny());
+
+                ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+                assertInstanceOf(IllegalArgumentException.class, exception.getCause());
+            }
+
+            @Test
+            @DisplayName("with checked exceptions")
+            void testWithCheckedExceptions() {
+                int size = 2 * threadPoolSize;
+
+                CompletableFuture<Optional<Integer>> result = IntStream.range(0, size)
+                        .parallel()
+                        .mapToObj(i -> FutureValueTest.<Integer>failedFuture(new IOException()))
+                        .map(FutureValue::wrap)
+                        .collect(FutureValue.findAny());
+
+                ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+                assertInstanceOf(IOException.class, exception.getCause());
+            }
+        }
+
+        @Nested
+        @DisplayName("single element")
+        class SingleElement {
+
+            @Test
+            @DisplayName("with error")
+            void testWithError() {
+                CompletableFuture<Optional<Integer>> result = Stream.of(FutureValueTest.<Integer>failedFuture(new AssertionError()))
+                        .map(FutureValue::wrap)
+                        .collect(FutureValue.findAny());
+
+                ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+                assertInstanceOf(AssertionError.class, exception.getCause());
+            }
+
+            @Test
+            @DisplayName("with runtime exception")
+            void testWithRuntimeException() {
+                CompletableFuture<Optional<Integer>> result = Stream.of(FutureValueTest.<Integer>failedFuture(new IllegalArgumentException()))
+                        .map(FutureValue::wrap)
+                        .collect(FutureValue.findAny());
+
+                ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+                assertInstanceOf(IllegalArgumentException.class, exception.getCause());
+            }
+
+            @Test
+            @DisplayName("with checked exception")
+            void testWithCheckedException() {
+                CompletableFuture<Optional<Integer>> result = Stream.of(FutureValueTest.<Integer>failedFuture(new IOException()))
+                        .map(FutureValue::wrap)
+                        .collect(FutureValue.findAny());
+
+                ExecutionException exception = assertThrows(ExecutionException.class, () -> result.get(10, TimeUnit.SECONDS));
+                assertInstanceOf(IOException.class, exception.getCause());
             }
         }
     }
@@ -1116,5 +1213,12 @@ class FutureValueTest {
     private int calculate(int i) {
         await().pollDelay(10 * i, TimeUnit.MILLISECONDS).until(() -> true);
         return i * i;
+    }
+
+    private static <T> CompletableFuture<T> failedFuture(Throwable throwable) {
+        // This is guaranteed to not wrap the throwable in any CompletionException
+        CompletableFuture<T> future = new CompletableFuture<>();
+        future.completeExceptionally(throwable);
+        return future;
     }
 }

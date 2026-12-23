@@ -356,14 +356,9 @@ public final class FutureValue<T> {
             }
 
             private void throwError(Throwable t) {
-                if (t instanceof Error error) {
-                    throw error;
-                }
-                if (t instanceof RuntimeException exception) {
-                    throw exception;
-                }
+                // t can only be null or a CompletionException, because the original CompletionStage always has thenApply called on it.
                 if (t != null) {
-                    throw new IllegalStateException(t);
+                    throw (RuntimeException) t;
                 }
             }
         }
