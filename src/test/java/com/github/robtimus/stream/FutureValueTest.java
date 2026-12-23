@@ -93,7 +93,7 @@ class FutureValueTest {
                     .map(i -> i * i)
                     .filter(i -> (i & 1) == 0)
                     .boxed()
-                    .collect(toList());
+                    .toList();
 
             List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -120,7 +120,7 @@ class FutureValueTest {
                     .map(i -> i * i)
                     .filter(i -> (i & 3) == 0)
                     .boxed()
-                    .collect(toList());
+                    .toList();
 
             List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -152,7 +152,7 @@ class FutureValueTest {
             List<String> expected = IntStream.range(0, size)
                     .map(i -> i * i)
                     .mapToObj(String::valueOf)
-                    .collect(toList());
+                    .toList();
 
             List<String> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -179,7 +179,7 @@ class FutureValueTest {
                     .map(i -> i * i)
                     .filter(i -> (i & 1) == 0)
                     .mapToObj(String::valueOf)
-                    .collect(toList());
+                    .toList();
 
             List<String> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -211,7 +211,7 @@ class FutureValueTest {
             List<String> expected = IntStream.range(0, size)
                     .map(i -> i * i)
                     .mapToObj(String::valueOf)
-                    .collect(toList());
+                    .toList();
 
             List<String> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -238,7 +238,7 @@ class FutureValueTest {
                     .map(i -> i * i)
                     .filter(i -> (i & 1) == 0)
                     .mapToObj(String::valueOf)
-                    .collect(toList());
+                    .toList();
 
             List<String> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -273,7 +273,7 @@ class FutureValueTest {
                 List<Integer> expected = IntStream.range(0, size)
                         .map(i -> i * i)
                         .boxed()
-                        .collect(toList());
+                        .toList();
 
                 List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -295,7 +295,7 @@ class FutureValueTest {
                         .map(i -> i * i)
                         .filter(i -> (i & 1) == 0)
                         .boxed()
-                        .collect(toList());
+                        .toList();
 
                 List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -321,7 +321,7 @@ class FutureValueTest {
                 List<Integer> expected = IntStream.range(0, size)
                         .map(i -> i * i)
                         .boxed()
-                        .collect(toList());
+                        .toList();
 
                 List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -344,7 +344,7 @@ class FutureValueTest {
                         .map(i -> i * i)
                         .filter(i -> (i & 1) == 0)
                         .boxed()
-                        .collect(toList());
+                        .toList();
 
                 List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -683,7 +683,7 @@ class FutureValueTest {
                     List<Integer> expected = IntStream.range(0, size)
                             .map(i -> i * i)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -708,7 +708,7 @@ class FutureValueTest {
                             .map(i -> i * i)
                             .filter(i -> (i & 1) == 0)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -787,7 +787,7 @@ class FutureValueTest {
                     List<Integer> expected = IntStream.range(0, size)
                             .map(i -> i * i)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -813,7 +813,7 @@ class FutureValueTest {
                             .map(i -> i * i)
                             .filter(i -> (i & 1) == 0)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -912,7 +912,7 @@ class FutureValueTest {
                     List<Integer> expected = IntStream.range(0, size)
                             .map(i -> i * i)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -938,7 +938,7 @@ class FutureValueTest {
                             .map(i -> i * i)
                             .filter(i -> (i & 1) == 0)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -1021,7 +1021,7 @@ class FutureValueTest {
                     List<Integer> expected = IntStream.range(0, size)
                             .map(i -> i * i)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -1048,7 +1048,7 @@ class FutureValueTest {
                             .map(i -> i * i)
                             .filter(i -> (i & 1) == 0)
                             .boxed()
-                            .collect(toList());
+                            .toList();
 
                     Optional<Integer> resultValue = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 

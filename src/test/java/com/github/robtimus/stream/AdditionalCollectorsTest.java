@@ -84,7 +84,7 @@ class AdditionalCollectorsTest {
                 List<Integer> expected = IntStream.range(0, count)
                         .map(i -> i * i)
                         .boxed()
-                        .collect(toList());
+                        .toList();
 
                 assertEquals(expected, result);
             }
@@ -490,7 +490,11 @@ class AdditionalCollectorsTest {
             void testCollect() {
                 Stream<Integer> stream = IntStream.range(0, 20)
                         .mapToObj(i -> i);
-                Collector<Integer, ?, ?> collector = toMapWithSupplier(i -> i % 10, Object::toString, TreeMap::new);
+
+                Collector<Integer, ?, Map<Integer, String>> collector = toMapWithSupplier(
+                        i -> i % 10,
+                        Object::toString,
+                        TreeMap::new);
                 IllegalStateException exception = assertThrows(IllegalStateException.class, () -> stream.collect(collector));
 
                 String messagePattern = Messages.AdditionalCollectors.toMap.duplicateKey(0).replace("0", "\\d+");
@@ -503,7 +507,10 @@ class AdditionalCollectorsTest {
                 Stream<Integer> stream = IntStream.range(0, 20)
                         .parallel()
                         .mapToObj(i -> i);
-                Collector<Integer, ?, ?> collector = toMapWithSupplier(i -> i % 10, Object::toString, TreeMap::new);
+                Collector<Integer, ?, Map<Integer, String>> collector = toMapWithSupplier(
+                        i -> i % 10,
+                        Object::toString,
+                        TreeMap::new);
                 IllegalStateException exception = assertThrows(IllegalStateException.class, () -> stream.collect(collector));
 
                 String messagePattern = Messages.AdditionalCollectors.toMap.duplicateKey(0).replace("0", "\\d+");
@@ -523,7 +530,10 @@ class AdditionalCollectorsTest {
             void testCollect() {
                 Stream<Integer> stream = IntStream.range(0, 20)
                         .mapToObj(i -> i);
-                Collector<Integer, ?, ?> collector = toMapWithSupplier(i -> i % 10, i -> i == 10 ? null : i.toString(), TreeMap::new);
+                Collector<Integer, ?, Map<Integer, String>> collector = toMapWithSupplier(
+                        i -> i % 10,
+                        i -> i == 10 ? null : i.toString(),
+                        TreeMap::new);
                 NullPointerException exception = assertThrows(NullPointerException.class, () -> stream.collect(collector));
 
                 String messagePattern = Messages.AdditionalCollectors.toMap.nullValue(0).replace("0", "\\d+");
@@ -536,7 +546,10 @@ class AdditionalCollectorsTest {
                 Stream<Integer> stream = IntStream.range(0, 20)
                         .parallel()
                         .mapToObj(i -> i);
-                Collector<Integer, ?, ?> collector = toMapWithSupplier(i -> i % 10, i -> i == 10 ? null : i.toString(), TreeMap::new);
+                Collector<Integer, ?, Map<Integer, String>> collector = toMapWithSupplier(
+                        i -> i % 10,
+                        i -> i == 10 ? null : i.toString(),
+                        TreeMap::new);
                 NullPointerException exception = assertThrows(NullPointerException.class, () -> stream.collect(collector));
 
                 // ForkJoinTask may wrap the NullPointerException in another NullPointerException
@@ -605,7 +618,7 @@ class AdditionalCollectorsTest {
             List<Integer> expected = IntStream.range(0, size)
                     .map(i -> i * i)
                     .boxed()
-                    .collect(toList());
+                    .toList();
 
             List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -625,7 +638,7 @@ class AdditionalCollectorsTest {
             List<Integer> expected = IntStream.range(0, size)
                     .map(i -> i * i)
                     .boxed()
-                    .collect(toList());
+                    .toList();
 
             List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -679,7 +692,7 @@ class AdditionalCollectorsTest {
             List<Integer> expected = IntStream.range(0, size)
                     .map(i -> i * i)
                     .boxed()
-                    .collect(toList());
+                    .toList();
 
             List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 
@@ -699,7 +712,7 @@ class AdditionalCollectorsTest {
             List<Integer> expected = IntStream.range(0, size)
                     .map(i -> i * i)
                     .boxed()
-                    .collect(toList());
+                    .toList();
 
             List<Integer> resultList = assertDoesNotThrow(() -> result.get(10, TimeUnit.SECONDS));
 

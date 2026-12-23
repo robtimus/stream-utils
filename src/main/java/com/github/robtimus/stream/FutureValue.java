@@ -356,11 +356,11 @@ public final class FutureValue<T> {
             }
 
             private void throwError(Throwable t) {
-                if (t instanceof Error) {
-                    throw (Error) t;
+                if (t instanceof Error error) {
+                    throw error;
                 }
-                if (t instanceof RuntimeException) {
-                    throw (RuntimeException) t;
+                if (t instanceof RuntimeException exception) {
+                    throw exception;
                 }
                 if (t != null) {
                     throw new IllegalStateException(t);

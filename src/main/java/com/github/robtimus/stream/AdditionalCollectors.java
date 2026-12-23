@@ -349,7 +349,7 @@ public final class AdditionalCollectors {
 
             private A1 downstreamIntermediate;
 
-            private A2 partitionerIntermediate = partitioner.supplier().get();
+            private final A2 partitionerIntermediate = partitioner.supplier().get();
 
             private void accumulate(T element) {
                 if (downstreamIntermediate == null) {
